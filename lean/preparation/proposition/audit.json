@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty Lean list represents the word ε, which has length zero in Definition 2.1 and one occupied position in Definition 4.17.",
+      "clause": "snake-word",
+      "conclusion": "The domain includes all generalized snake words and is the domain used for both Ehrhart polynomials in the coefficient comparison.",
+      "definitions": "The initial ε is implicit in the binary list. Its length is the paper’s n, and prepending the implicit ε recovers the paper word uniquely.",
+      "dependencies": "The word encoding uses List and the two constructors in the frozen target. All later index and dimension calculations use this same list length.",
+      "hypotheses": "The letter alphabet contains exactly L and R. There is no restriction on alternation, repetition, or which symbol occurs first or last.",
+      "nonvacuity": "The empty list and all four length-two lists are admissible. In particular the paper examples εLR and εRR lie in the domain.",
+      "quantifiers": "Definition 2.1 permits any nonnegative length n and any choice of L or R at the n positions after ε. The target quantifies over all finite lists of Letter.",
+      "scope_and_credit": "Lee, Vindas-Meléndez and Wang use Definition 2.1 on p. 3, where they cite Definition 3.1 of von Bell et al. This clause transfers that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word uses the four covers of the diamond. The first recursion call has j=1 and previous=none, so it never needs a predecessor letter.",
+      "clause": "poset-covers",
+      "conclusion": "The base pairs and the added pairs recover the transitive generators of P(w) in Definition 2.2, with labels 0 through 2n+3.",
+      "definitions": "The initial ordered pairs encode the smaller endpoint first. The recursion adds labels 2j+2 and 2j+3 and uses 2j−1 for L at j=1 or for an unequal pair at j≥2, and 2j otherwise.",
+      "dependencies": "addedCovers starts at 1 and updates its previous letter at each step. coverLabels prepends the starting diamond once.",
+      "hypotheses": "The cases a₁=L and a₁=R are handled by previous=none. At later steps equality of successive letters is equivalent to membership in {LL, RR}, and inequality to membership in {LR, RL}.",
+      "nonvacuity": "For εR the first step has upper endpoint 2, and for εL it has upper endpoint 1. Both labels belong to the starting diamond.",
+      "quantifiers": "The four initial covers are imposed for every word and the three additional covers are imposed once per letter at steps j from 1 through n.",
+      "scope_and_credit": "Definition 2.2 on p. 3 cites Definition 3.2 of von Bell et al. It is a definition of the poset used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the cube has four coordinates. At t=0 the sole lattice point is the zero vector, which satisfies every cover inequality.",
+      "clause": "order-polytope",
+      "conclusion": "The lattice points of a nonnegative integral dilate are assignments to {0,…,t} that preserve the weak order on the same cover pairs.",
+      "definitions": "Section 2.2 uses the real unit cube and inequalities x_a ≤ x_b along comparable pairs. Checking generating covers is sufficient by transitivity.",
+      "dependencies": "The target stores cover inequalities as f e.1 ≤ f e.2. The fixed upstream orderPolytope and ehrhart_eq_assignments connect these to real coordinates and integral dilates.",
+      "hypotheses": "The cover labels lie between 0 and 2n+3 inclusive, so Fin.ofNat preserves the labels when they are stored as Fin (2n+4).",
+      "nonvacuity": "Every constant vector in the unit cube satisfies the inequalities. The integer dilates likewise contain the zero vector for every admissible t.",
+      "quantifiers": "For each word the coordinates are indexed by the 2n+4 labels. Every generating cover contributes one weak coordinate inequality.",
+      "scope_and_credit": "The order-polytope definition is in §2.2, p. 5, of Lee, Vindas-Meléndez and Wang. It uses the same order convention as Stanley.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For all words d≥4, so the empty rank set contributes zero. At t=0 one rank is available and the polynomial evaluates to one. Degree above d yields zero coefficients.",
+      "clause": "ehrhart-polynomial",
+      "conclusion": "The binomial-basis sum evaluates to the lattice count of §2.3 at every natural t. Those infinitely many evaluations determine the same rational polynomial L(w;t).",
+      "definitions": "A weakly order-preserving lattice assignment with j distinct values gives a surjection onto j ordered ranks and a j-element subset of {0,…,t}. The factorial and shifted falling factorial encode the binomial coefficient.",
+      "dependencies": "The fixed upstream countPolynomial_eval and ehrhartPolynomial_eq establish the evaluation and polynomial identity. The target uses the same summands, cover directions and dimension.",
+      "hypotheses": "The order constraints apply only along covers, which suffice for the entire poset. Each summand requires a surjection onto its rank set so that the image size is counted exactly once.",
+      "nonvacuity": "At rank one the constant assignment is admissible and surjective. The sum therefore represents a genuine nonzero counting polynomial for every word.",
+      "quantifiers": "The polynomial’s defining count applies at every nonnegative integer t. The finite rank sum ranges over the possible image sizes from zero to d.",
+      "scope_and_credit": "The lattice-point definition is from §§2.2–2.3, pp. 5–6. The rank compression and its Lean identity are in the pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=1 all letters after ε flip. For nonempty words i=2 also flips all stored letters, and i=n+1 flips only the last letter. At n=0 the single allowed i fixes ε.",
+      "clause": "suffix-swap",
+      "conclusion": "The resulting word keeps its initial ε and its length, and each L or R at a position at least i is interchanged.",
+      "definitions": "The map fixes the first i−2 letters of the list and flips L and R in the remaining tail. Natural subtraction makes the retained prefix empty at both i=1 and i=2.",
+      "dependencies": "The one-based convention is from Definition 4.17 and Example 4.18. The frozen flip and List.take and List.drop realize that indexing.",
+      "hypotheses": "The target bounds the index by 1 and w.length+1. It imposes no adjacent-letter premise, matching the literal displayed Ehrhart assertion with Definition 4.17.",
+      "nonvacuity": "The length-two word εRL and i=3 are in the domain. Applying the definition yields εRR at that index.",
+      "quantifiers": "The word positions are numbered one through n+1 including ε. Every i in that interval is admissible for the printed Conjecture 5.3.",
+      "scope_and_credit": "The paper’s Theorem 4.19 makes a separate cut assumption for h* coefficients. The citation and the refutation here concern the displayed unrestricted reading of Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is excluded as printed. Coefficients above the degree are zero. Length zero and global swaps are in the domain and their Ehrhart coefficients agree.",
+      "clause": "coefficient-inequality",
+      "conclusion": "The frozen proposition asserts coefficient-after-swap ≤ coefficient-before-swap. The formal refutation establishes the negation of that full universal proposition.",
+      "definitions": "The coefficient operator extracts the ordinary degree-k coefficient of the rational Ehrhart polynomial in t. The swap polynomial appears on the left in both displays.",
+      "dependencies": "Definitions 2.1–2.2 and 4.17 and §§2.2–2.3 supply the interpreted objects. Example 2.10, Remark 2.8 and the pinned upstream result supply independent written and formal evidence of the strict increase.",
+      "hypotheses": "The domain and index premises are supplied by the word and swap definitions. Positivity of k is explicit in Conjecture 5.3, and the displayed statement gives no further premise.",
+      "nonvacuity": "The input εRL, i=3 and k=8 satisfies all three premises and gives a strict increase from 1/3360 to 1/2880 in the degree-eight coefficient.",
+      "quantifiers": "The target universally quantifies over a finite snake word w and natural i and k. Its three premises are 1≤i, i≤n+1 and k>0.",
+      "scope_and_credit": "Lee, Vindas-Meléndez and Wang state Conjecture 5.3 and give the written polynomial data. The TrureTuring declaration result proves the negation of its unrestricted claim. The cut in the witness is between distinct letters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "381e95a2c8b9b36ef6db4194ed16afaa9282e7b2dabaea61ec761f4609eea615",
+  "repository": "lean4human/L4H-20261210-011848-32E9-LeeVindasMelendezWangEhrhartSuffixSwap",
+  "reviewer_operation": "site-review-Nb6D4MM279gTl6OXUeghW0lnFEOer-tsOr0hnXB95E8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the full printed inequality by identifying the complete domain of words, all recursive covers, the order polytope and its Ehrhart polynomial, the complete swap index interval and the positive coefficient degrees. The frozen claim has the same direction as the conjecture. The sentence pointing to Theorem 4.19 motivates a separately restricted interpretation, whereas the displayed Conjecture 5.3 contains the unrestricted coefficient comparison reviewed here.",
+  "source_digest": "cf1080feac33593ad3bbea2eb0e352009a7a10c7daea6954ac378712310870ff",
+  "target_id": "proposition"
+}
