@@ -24,6 +24,30 @@
           "value": "这个猜想考察改变广义蛇形偏序集中两段方格的连接方式后，格点计数多项式的系数是否逐项单调。"
         }
       },
+      "review": {
+        "boundary_cases": "The length-zero word is admitted, i=1 includes the global swap, degree zero is excluded, and absent higher coefficients are zero.",
+        "correspondence": {
+          "conclusion": "The swapped Ehrhart coefficient is at most the original coefficient in the same degree. The target names that proposition with its positive polarity.",
+          "correspondence": "The list encodes all words, the recursive pairs encode all generating covers, and the rank-count polynomial agrees with the lattice count on each natural dilation.",
+          "definitions": "The word and cover rules follow Definitions 2.1–2.2, and the cover inequalities and binomial counting polynomial realize §§2.2–2.3.",
+          "hypotheses": "The natural numbers i and k satisfy 1≤i≤n+1 and k>0, with n the number of L and R letters after the initial ε.",
+          "reviewer": "site-review-Nb6D4MM279gTl6OXUeghW0lnFEOer-tsOr0hnXB95E8",
+          "scope": "This covers the displayed unrestricted reading of Conjecture 5.3. The companion h* result in Theorem 4.19 has its own cut assumption.",
+          "source_statement": "The frozen README states the literal inequality of Conjecture 5.3 on p. 29 with the indexing supplied by Definition 4.17 on p. 26."
+        },
+        "dependencies": "Target.lean imports Mathlib. The mathematical identification of the rank-count polynomial is witnessed by countPolynomial_eval and ehrhartPolynomial_eq in the separately pinned upstream source.",
+        "domains": "Words are finite lists of L and R with implicit initial ε. The position, degree and dilation range over naturals in their indicated roles, and the coefficients lie in the rationals.",
+        "evidence": {
+          "audit_sha256": "236835700d7e222a5f0fcd88e5e88a5011338c3393d0d3817355e15a60a1e223",
+          "owner_pull_request": 1,
+          "proposal_sha256": "381e95a2c8b9b36ef6db4194ed16afaa9282e7b2dabaea61ec761f4609eea615"
+        },
+        "nonvacuity": "The instance εRL at i=3 and k=8 satisfies all premises. Its degree-eight comparison is meaningful because both order polytopes have dimension eight.",
+        "preparer": "site-publication-6764dbf21b767fc4e5b6499c6bf344f76fe35dfa",
+        "reviewer": "site-review-Nb6D4MM279gTl6OXUeghW0lnFEOer-tsOr0hnXB95E8",
+        "source_sha256": "cf1080feac33593ad3bbea2eb0e352009a7a10c7daea6954ac378712310870ff",
+        "target_digest": "04796c9d81ba3ee9070356e09ee9381502f8724dd76549c67c47a96b8b784eb6"
+      },
       "source": {
         "authors": [
           "Eon Lee",
@@ -36,7 +60,7 @@
         "revision": "6764dbf21b767fc4e5b6499c6bf344f76fe35dfa",
         "sha256": "cf1080feac33593ad3bbea2eb0e352009a7a10c7daea6954ac378712310870ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "04796c9d81ba3ee9070356e09ee9381502f8724dd76549c67c47a96b8b784eb6"
     }
   }
