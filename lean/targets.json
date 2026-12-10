@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011848-32E9-LeeVindasMelendezWangEhrhartSuffixSwap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For any generalized snake word $w=\\varepsilon a_1\\cdots a_n$ with $n\\ge 0$ and each $a_j\\in\\{L,R\\}$, let $P(w)$ be its generalized snake poset. Write $L(w;t)$ for the Ehrhart polynomial of its order polytope $\\mathcal O(P(w))$. Thus $L(w;t)$ counts lattice points in $t\\mathcal O(P(w))$ at each nonnegative integer $t$.\n\nNumber the positions in $w$ from left to right, with $\\varepsilon$ at position $1$. For $1\\le i\\le n+1$, let $\\varphi_i(w)$ swap $L$ and $R$ at every position at least $i$, leaving $\\varepsilon$ fixed. Is it true that for every such $w$ and $i$ and every positive integer $k$,\n$$[t^k]L(\\varphi_i(w);t)\\le [t^k]L(w;t)?$$",
+          "title": "Lee–Vindas-Meléndez–Wang Conjecture 5.3 on Ehrhart coefficients under a generalized snake suffix swap",
+          "value": "The conjecture tests coefficientwise monotonicity of lattice-point counting polynomials under a local change in how the squares are joined in a generalized snake poset."
+        },
+        "zh": {
+          "statement": "设 $w=\\varepsilon a_1\\cdots a_n$ 为任意广义蛇形词，其中 $n\\ge 0$，每个 $a_j\\in\\{L,R\\}$。令 $P(w)$ 为相应的广义蛇形偏序集，$L(w;t)$ 为其序多面体 $\\mathcal O(P(w))$ 的 Ehrhart 多项式。因此对每个非负整数 $t$，$L(w;t)$ 等于 $t\\mathcal O(P(w))$ 中的格点数。\n\n将 $w$ 的位置从左到右编号，起始符号 $\\varepsilon$ 位于第 $1$ 位。对 $1\\le i\\le n+1$，令 $\\varphi_i(w)$ 将第 $i$ 位及其后的 $L$ 与 $R$ 互换，并保留 $\\varepsilon$。对所有这样的 $w$、$i$ 及所有正整数 $k$，是否都有\n$$[t^k]L(\\varphi_i(w);t)\\le [t^k]L(w;t)\\,?$$",
+          "title": "Lee–Vindas-Meléndez–Wang 猜想 5.3：广义蛇形词后缀交换下的 Ehrhart 系数",
+          "value": "这个猜想考察改变广义蛇形偏序集中两段方格的连接方式后，格点计数多项式的系数是否逐项单调。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eon Lee",
+          "Andrés R. Vindas-Meléndez",
+          "Zhi Wang"
+        ],
+        "locator": "§5, Conjecture 5.3, printed and PDF p. 29. Definition 4.17 (p. 26) gives the swap and its indexing. Definitions 2.1–2.2 (p. 3) and §§2.2–2.3 (pp. 5–6) give the words, posets, and polynomials.",
+        "path": "README.md",
+        "prior_credit": "Lee, Vindas-Meléndez, and Wang pose the inequality in Conjecture 5.3. Their Example 2.10 gives leading coefficients 1/3360 for εLR and 1/2880 for εRR. Remark 2.8 identifies the polynomial for εRL with the one for εLR. Since φ₃(εRL)=εRR, these values refute the full assertion. TrureTuring formalizes the refutation via the corresponding linear-extension counts.",
+        "revision": "6764dbf21b767fc4e5b6499c6bf344f76fe35dfa",
+        "sha256": "cf1080feac33593ad3bbea2eb0e352009a7a10c7daea6954ac378712310870ff"
+      },
+      "state": "preparing",
+      "target_digest": "04796c9d81ba3ee9070356e09ee9381502f8724dd76549c67c47a96b8b784eb6"
+    }
+  }
 }
